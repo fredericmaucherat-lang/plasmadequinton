@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Hydrotomie Percutanée &amp; Thérapie Marine de René Quinton</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b6470;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Semantic & status tints */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-bg: color-mix(in srgb, var(--warning) 12%, var(--background));
+      --warning-text: #7a4900;
+      --ok-bg: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --alert-bg: color-mix(in srgb, var(--error) 10%, var(--background));
+      --range-band-fill: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --focus: #0f7c8a;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border-top: var(--top-bar);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      max-width: 24ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      max-width: 34ch;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1.5px;
+      transition: color var(--dur-micro) var(--ease-out), text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration-thickness: 2.5px;
+    }
+
+    /* Header & Jump Navigation */
+    .hero-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--card-border);
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Status cards & Key figures */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-caption {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .figure-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+    .figure-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-bg);
+      color: var(--secondary);
+      line-height: 1.3;
+      width: fit-content;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+    .chip[data-status="alert"] {
+      background: var(--alert-bg);
+      color: var(--error);
+    }
+
+    /* Chapters & Surface bands */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .chapter-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .wash-band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--card-border);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      max-width: 68ch;
+    }
+    .callout strong {
+      font-family: var(--font-headline);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Split Grids */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .white-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+
+    /* Buttons & Controls */
+    .btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .step-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .step-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: inset var(--status-bar-width) 0 0 var(--primary);
+      font-weight: 700;
+    }
+
+    .step-year {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .action-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .action-btn[aria-pressed="true"],
+    .action-btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .action-btn[aria-pressed="true"]:hover,
+    .action-btn.is-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-value {
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select.styled-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    select.styled-select:focus-visible {
+      border-color: var(--primary);
+    }
+
+    /* SVG Charts & Diagrams */
+    .chart-box {
+      width: 100%;
+      min-height: 240px;
+      position: relative;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+    thead {
+      background: var(--surface-container-low);
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Clinical Cards Grid */
+    .clinical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .clinical-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .clinical-card:hover {
+      box-shadow: var(--card-lift);
+    }
+    .clinical-card[data-tone="ok"] { border-left-color: var(--tertiary); }
+    .clinical-card[data-tone="warn"] { border-left-color: var(--warning); }
+
+    /* Interactive Anatomy Zones */
+    .zone-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .zone-hotspot:hover circle.zone-dot,
+    .zone-hotspot[aria-pressed="true"] circle.zone-dot {
+      fill: var(--primary);
+      r: 10;
+    }
+
+    /* Details / Progressive disclosure */
+    details.method-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.method-drawer summary {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--on-surface);
+      list-style: none;
+    }
+    details.method-drawer summary::after {
+      content: '+';
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-left: var(--space-md);
+    }
+    details.method-drawer[open] summary::after {
+      content: '−';
+    }
+    details.method-drawer .drawer-body {
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .split-panel,
+      .split-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .wash-band,
+      .white-panel {
+        padding: var(--space-md);
+      }
+      .toc-nav {
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- EN-TÊTE -->
+    <header class="hero-header">
+      <div>
+        <span class="kicker">Dossier médico-historique &amp; clinique</span>
+        <h1 class="title">L’hydrotomie percutanée et la thérapie marine de René Quinton</h1>
+        <p class="lede">
+          De la physiologie du milieu intérieur de Claude Bernard aux injections sous-cutanées contemporaines en rhumatologie : comprendre les lois de constance, l’isotonie marine à 9&nbsp;‰, le rôle du magnésium et des anesthésiques locaux, et les protocoles cliniques documentés depuis plus d’un siècle.
+        </p>
+      </div>
+
+      <nav class="toc-nav" aria-label="Navigation dans les chapitres">
+        <a class="toc-link" href="#fondements">1. Fondements biologiques &amp; histoire</a>
+        <a class="toc-link" href="#principes">2. Principes d’action &amp; pharmacologie</a>
+        <a class="toc-link" href="#indications">3. Indications cliniques majeures</a>
+        <a class="toc-link" href="#protocoles">4. Protocoles &amp; sécurité</a>
+        <a class="toc-link" href="#cadre">5. Cadre réglementaire &amp; sources</a>
+      </nav>
+
+      <div class="card-grid" aria-label="Repères quantitatifs clés">
+        <div class="status-card" data-status="ok">
+          <span class="figure-label">Salinité isotonique</span>
+          <span class="figure-value">9,0 g/L</span>
+          <p class="figure-caption" data-status="ok">Équilibre osmotique du plasma sanguin humain (vs 33 g/L en mer ouverte)</p>
+        </div>
+        <div class="status-card">
+          <span class="figure-label">Stérilisation à froid</span>
+          <span class="figure-value">0,22 µm</span>
+          <p class="figure-caption">Microfiltration stérilisante sans chauffage ni dénaturation protéique</p>
+        </div>
+        <div class="status-card">
+          <span class="figure-label">Tolérance expérimentale</span>
+          <span class="figure-value">104 %</span>
+          <p class="figure-caption">Du poids corporel injecté en sérum marin isotonique (expérience de Hallion)</p>
+        </div>
+        <div class="status-card" data-status="warn">
+          <span class="figure-label">Recul pragmatique</span>
+          <span class="figure-value">1907–2020</span>
+          <p class="figure-caption">Plus de 113 ans d’observations cliniques, hors essais randomisés en double aveugle</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPITRE 1 : FONDEMENTS BIOLOGIQUES ET HISTORIQUES -->
+    <section id="fondements" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="kicker">Chapitre 1 — Fondements biologiques &amp; historiques</span>
+        <h2 class="section-title">Nos cellules baignent toujours dans l’aquarium marin des origines</h2>
+        <p class="prose">
+          En 1865, le physiologiste Claude Bernard formule dans son <em>Introduction à l’étude de la médecine expérimentale</em> une idée fondatrice : chez les organismes complexes, la cellule continue de vivre dans une condition aquatique grâce au <strong>milieu intérieur</strong> (sang et liquide extracellulaire, constitués à 90–99&nbsp;% d’eau), véritable amortisseur des variations du milieu extérieur.
+        </p>
+        <p class="prose">
+          À partir de 1897, le biologiste René Quinton prolonge cette intuition dans <em>L’Eau de mer, milieu organique</em> (1904). Il observe que la vie animale apparue à l’état cellulaire dans les océans primitifs a maintenu, au fil de l’évolution, les constantes physico-chimiques de ce bain originel. Il énonce ainsi ses <strong>Lois de Constance</strong> : constance thermique, constance osmotique (salinité proche de 9&nbsp;‰ chez les vertébrés supérieurs), constance marine (analogie minérale entre l’eau de mer ramenée à l’isotonie et le plasma sanguin) et constance lumineuse.
+        </p>
+      </div>
+
+      <div class="wash-band">
+        <div class="split-panel">
+          <div>
+            <h3 class="subhead">Parcours expérimental &amp; historique (1897–2020)</h3>
+            <p class="prose" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+              Sélectionnez chaque jalon pour examiner le protocole expérimental, le témoin comparatif et l’enseignement physiologique retenu.
+            </p>
+            <div class="btn-list" id="timeline-controls" role="group" aria-label="Jalons historiques de la thérapie marine">
+              <button type="button" class="step-btn" data-step="0" aria-pressed="true" onclick="selectHistoryStep(0)">
+                <span>Expérience du chien saigné « Sodium »</span>
+                <span class="step-year">1897</span>
+              </button>
+              <button type="button" class="step-btn" data-step="1" aria-pressed="false" onclick="selectHistoryStep(1)">
+                <span>Témoin de Tussaud au sérum physiologique</span>
+                <span class="step-year">1897–1904</span>
+              </button>
+              <button type="button" class="step-btn" data-step="2" aria-pressed="false" onclick="selectHistoryStep(2)">
+                <span>Injections massives de Hallion &amp; perfusion brusque</span>
+                <span class="step-year">1904</span>
+              </button>
+              <button type="button" class="step-btn" data-step="3" aria-pressed="false" onclick="selectHistoryStep(3)">
+                <span>Dispensaires marins &amp; travaux de Jarricot</span>
+                <span class="step-year">1907–1921</span>
+              </button>
+              <button type="button" class="step-btn" data-step="4" aria-pressed="false" onclick="selectHistoryStep(4)">
+                <span>VIDAL, retrait d’AMM et hydrotomie moderne</span>
+                <span class="step-year">1937–2020</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="white-panel" id="timeline-detail" aria-live="polite">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; justify-content: space-between;">
+              <span class="chip" data-status="info" id="hist-badge">Preuve de concept physiologique</span>
+              <span class="figure-label" id="hist-date">1897 — Collège de France</span>
+            </div>
+            <h4 class="subhead" id="hist-title">Remplacement plasmatique chez le chien saigné à blanc</h4>
+            <p class="prose" id="hist-body"></p>
+            <div class="status-card" data-status="ok" id="hist-outcome-box">
+              <span class="figure-label" id="hist-outcome-label">Résultat observé</span>
+              <p class="figure-caption" data-status="ok" id="hist-outcome-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Pourquoi le sérum physiologique (NaCl 0,9&nbsp;%) diffère du plasma marin</strong>
+        René Quinton démontre in vivo et sur les leucocytes in vitro que le chlorure de sodium pur à 0,9&nbsp;% ne soutient pas la vitalité cellulaire comme le fait l’eau de mer isotonique stérilisée à froid : dépourvu du <em>totum</em> des oligoéléments et minéraux du tableau périodique, le sérum salin simple ne reproduit ni la richesse ionique ni le pouvoir tampon du milieu extracellulaire.
+      </div>
+    </section>
+
+    <!-- CHAPITRE 2 : PRINCIPES D'ACTION -->
+    <section id="principes" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="kicker">Chapitre 2 — Principes d’action &amp; pharmacologie</span>
+        <h2 class="section-title">De la microfiltration à froid au coussin d’hydrotomie tissulaire</h2>
+        <p class="prose">
+          La qualité biologique du <strong>Quinton Isotonic</strong> repose sur deux impératifs techniques documentés dès 1904 et formalisés par le brevet moderne ES&nbsp;2343777&nbsp;B1 en salle blanche (classe&nbsp;100, BPF) : le prélèvement au grand large dans des vortex phytoplanctoniques (blooms riches en minéraux biodisponibles, acides aminés et antioxydants) et la <strong>stérilisation filtrante à froid sur membrane 0,22&nbsp;µm</strong>.
+        </p>
+        <p class="prose">
+          Comme l’ont établi les travaux du Dr Stelling sur les espèces réactives de l’oxygène, chauffer l’eau de mer (autoclave ou ébullition) engendre des radicaux hydroxyles et dénature les protéines, lipopolysaccharides et mannanes résiduels, rendant le soluté toxique par voie parentérale. À l’inverse, la dilution à froid par de l’<em>Aqua Fontana</em> faiblement minéralisée (résistivité 45&nbsp;000&nbsp;Ω/cm²/cm) ramène exactement la salinité marine à l’isotonie plasmatique de <strong>9&nbsp;‰</strong>.
+        </p>
+      </div>
+
+      <!-- Banc interactif d'isotonie & comparaison ionique -->
+      <div class="wash-band">
+        <div class="split-equal">
+          <div class="white-panel">
+            <div>
+              <h3 class="chart-title">Simulateur d’isotonie marine &amp; bande cible plasmatique</h3>
+              <p class="chart-sub">Ajustez la proportion d’eau de mer brute (33&nbsp;g/L) diluée dans l’eau de source filtrée</p>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="dilution-slider">
+                <span>Part d’eau de mer océanique dans le mélange</span>
+                <span class="control-value" id="dilution-pct-label">28,6 % (2/7 — Protocole Quinton)</span>
+              </label>
+              <input type="range" id="dilution-slider" min="0" max="100" step="0.5" value="28.6" oninput="updateIsotonicity(this.value)">
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Préréglages de concentration">
+              <button type="button" class="action-btn" onclick="setDilutionPreset(0)">Eau de source pure (0 ‰)</button>
+              <button type="button" class="action-btn is-primary" onclick="setDilutionPreset(28.6)">Quinton Isotonic (9 ‰)</button>
+              <button type="button" class="action-btn" onclick="setDilutionPreset(100)">Quinton Hypertonic (33 ‰)</button>
+            </div>
+
+            <div class="chart-box" style="min-height: 170px;">
+              <svg id="isotonicity-svg" class="chart-svg" viewBox="0 0 500 165" role="img" aria-label="Jauge d’isotonie plasmatique avec bande cible verte entre 8,5 et 9,5 grammes par litre">
+                <!-- Grille de fond -->
+                <rect x="30" y="45" width="440" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+                <!-- Bande cible verte (8.5 à 9.5 g/L sur échelle 0-35 g/L -> x=136.8 à 149.4, élargie visuellement pour lisibilité annotée 8-10 g/L) -->
+                <rect x="128" y="34" width="32" height="66" rx="4" fill="var(--range-band-fill)" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 2" />
+                <text x="144" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">Zone isotonique (9 ‰)</text>
+                <!-- Barre de salinité dynamique -->
+                <rect id="salinity-bar" x="30" y="55" width="118" height="24" rx="4" fill="var(--tertiary)" />
+                <!-- Curseur -->
+                <line id="salinity-marker" x1="148" y1="38" x2="148" y2="96" stroke="var(--on-surface)" stroke-width="2.5" />
+                <circle id="salinity-dot" cx="148" cy="67" r="6" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5" />
+                <!-- Axe gradué -->
+                <line x1="30" y1="112" x2="470" y2="112" stroke="var(--outline)" stroke-width="1" />
+                <text x="30" y="130" text-anchor="start" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0 g/L</text>
+                <text x="143" y="130" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">9 g/L (Plasma)</text>
+                <text x="281" y="130" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">20 g/L</text>
+                <text x="470" y="130" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">33 g/L (Mer)</text>
+                <text id="osm-svg-readout" x="250" y="154" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">Salinité : 9,4 g/L · Osmolarité ~ 295 mOsm/L</text>
+              </svg>
+            </div>
+
+            <div class="status-card" id="iso-status-card" data-status="ok">
+              <span class="figure-label" id="iso-status-title">Comportement érythrocytaire &amp; usage clinique</span>
+              <p class="figure-caption" data-status="ok" id="iso-status-desc">
+                Isotonie respectée : les globules rouges conservent leur volume biconcave sans hémolyse ni plasmolyse. Voies buvable et injectable sous-cutanée/mésoperfusion compatibles.
+              </p>
+            </div>
+          </div>
+
+          <!-- Graphique comparatif Plasma vs Quinton vs NaCl -->
+          <div class="white-panel">
+            <div>
+              <h3 class="chart-title">Comparaison ionique : Plasma sanguin, Quinton Isotonic et NaCl 0,9&nbsp;%</h3>
+              <p class="chart-sub">Présence relative des électrolytes majeurs et oligoéléments (échelle normalisée par ion)</p>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Filtrer la vue comparative">
+              <button type="button" class="action-btn is-primary" id="cmp-btn-all" aria-pressed="true" onclick="setIonCompareMode('all')">Vue complète (3 solutés)</button>
+              <button type="button" class="action-btn" id="cmp-btn-nacl" aria-pressed="false" onclick="setIonCompareMode('nacl')">Focus manque du NaCl 0,9 %</button>
+            </div>
+
+            <div class="chart-box" style="min-height: 270px;">
+              <svg id="ion-compare-svg" class="chart-svg" viewBox="0 0 500 265" role="img" aria-label="Graphique en barres comparant le plasma sanguin, le Quinton Isotonic et le NaCl 0,9 % sur 6 électrolytes et oligoéléments"></svg>
+            </div>
+
+            <p class="chart-sub">
+              Sources : Thèse C. Bec-Enjalric (2014), comparaison Quinton Isotonic / milieu extracellulaire / plasma sanguin ; travaux du Pr J. M. Sempere Ortells (activité immunomodulatrice IL-2, IFN-γ, TNF-α) et expression des aquaporines 5.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pharmacologie du coussin d'hydrotomie -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-xs);">Synergie pharmacologique du « coussin d’hydrotomie »</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          En hydrotomie percutanée, l’injection intradermique ou sous-cutanée crée localement un <strong>coussin d’hydrotomie</strong> : une lame liquide qui réhydrate la matrice extracellulaire, normalise les constantes physico-chimiques locales (pH, osmolarité) et sert de véhicule thérapeutique à diffusion locorégionale. Cliquez sur chaque constituant pour explorer son mécanisme d’action précis.
+        </p>
+
+        <div class="split-panel">
+          <div class="btn-list" role="group" aria-label="Constituants utilisés en hydrotomie percutanée">
+            <button type="button" class="step-btn" data-agent="quinton" aria-pressed="true" onclick="selectAgent('quinton')">
+              <span>1. Sérum marin Quinton Isotonic (9 ‰)</span>
+              <span class="step-year">Base</span>
+            </button>
+            <button type="button" class="step-btn" data-agent="anesth" aria-pressed="false" onclick="selectAgent('anesth')">
+              <span>2. Procaïne / Xylocaïne 1 % (Lidocaïne)</span>
+              <span class="step-year">Analgésie</span>
+            </button>
+            <button type="button" class="step-btn" data-agent="mg" aria-pressed="false" onclick="selectAgent('mg')">
+              <span>3. Magnésium injectable (Maginjectable)</span>
+              <span class="step-year">Cellulaire</span>
+            </button>
+            <button type="button" class="step-btn" data-agent="soluvit" aria-pressed="false" onclick="selectAgent('soluvit')">
+              <span>4. Polyvitamines B, C, Acide folique (Soluvit)</span>
+              <span class="step-year">Métabolique</span>
+            </button>
+            <button type="button" class="step-btn" data-agent="edta" aria-pressed="false" onclick="selectAgent('edta')">
+              <span>5. EDTA (Chélateur calcique local)</span>
+              <span class="step-year">Arthrose</span>
+            </button>
+            <button type="button" class="step-btn" data-agent="adjuvants" aria-pressed="false" onclick="selectAgent('adjuvants')">
+              <span>6. Oligoéléments (Decan), Pentoxifylline, Kétoprofène</span>
+              <span class="step-year">Microcirculation</span>
+            </button>
+          </div>
+
+          <div class="white-panel" id="agent-detail" aria-live="polite">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; justify-content: space-between;">
+              <span class="chip" data-status="ok" id="agent-role-chip">Véhicule &amp; réhydratation matricielle</span>
+              <span class="figure-label" id="agent-route">Voie sous-cutanée / intradermique</span>
+            </div>
+            <h4 class="subhead" id="agent-name">Sérum marin Quinton Isotonic (9 ‰)</h4>
+            <p class="prose" id="agent-mech"></p>
+            <div class="status-card" id="agent-note-box">
+              <span class="figure-label">Précision clinique &amp; vigilance</span>
+              <p class="figure-caption" id="agent-note"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 3 : INDICATIONS CLINIQUES MAJEURES -->
+    <section id="indications" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="kicker">Chapitre 3 — Indications cliniques majeures</span>
+        <h2 class="section-title">Rhumatologie, rachis, arthrose et dermalgies : carte des cibles thérapeutiques</h2>
+        <p class="prose">
+          Si les premières descriptions écrites du traitement marin des arthroses segmentaires et des hernies discales remontent à Robert-Simon dès 1907, l’hydrotomie percutanée moderne (Dr Bernard Guez, Dr Vincent Reliquet) s’appuie sur un recul pragmatique de plus d’un siècle. Les sources rappellent avec rigueur qu’il n’existe pas à ce jour d’essai contrôlé randomisé en double aveugle contre placebo sur ces protocoles, mais une abondante documentation de pratique clinique et de séries observationnelles.
+        </p>
+      </div>
+
+      <!-- Atlas anatomique interactif + Fiche clinique -->
+      <div class="wash-band">
+        <div class="split-panel">
+          <div class="white-panel" style="justify-items: center;">
+            <div style="width: 100%;">
+              <h3 class="chart-title">Carte anatomique des zones traitées</h3>
+              <p class="chart-sub">Sélectionnez une zone cible sur le schéma ou via les boutons</p>
+            </div>
+
+            <svg viewBox="0 0 320 380" style="width: 100%; max-width: 300px; height: auto;" role="img" aria-label="Schéma anatomique interactif des zones d’indication en hydrotomie percutanée">
+              <!-- Silhouette schématique sobre -->
+              <g fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5">
+                <!-- Tête & cou -->
+                <circle cx="160" cy="42" r="24" />
+                <rect x="148" y="64" width="24" height="20" rx="6" />
+                <!-- Tronc -->
+                <path d="M112,86 L208,86 L196,204 L124,204 Z" rx="12" />
+                <!-- Bras gauche / droit -->
+                <path d="M112,88 L76,184 L92,190 L122,108" />
+                <path d="M208,88 L244,184 L228,190 L198,108" />
+                <!-- Mains -->
+                <circle cx="80" cy="196" r="11" />
+                <circle cx="240" cy="196" r="11" />
+                <!-- Bassin & jambes -->
+                <path d="M124,204 L196,204 L190,342 L168,342 L160,248 L152,342 L130,342 Z" />
+                <!-- Pieds -->
+                <ellipse cx="140" cy="354" rx="16" ry="8" />
+                <ellipse cx="180" cy="354" rx="16" ry="8" />
+              </g>
+              <!-- Axe rachidien -->
+              <line x1="160" y1="68" x2="160" y2="202" stroke="var(--primary)" stroke-width="3" stroke-dasharray="4 3" />
+
+              <!-- Hotspots interactifs -->
+              <g class="zone-hotspot" id="hs-cervical" role="button" tabindex="0" aria-pressed="true" aria-label="Rachis cervical C5-C6" onclick="selectAnatZone('cervical')" onkeydown="handleZoneKey(event, 'cervical')">
+                <circle cx="160" cy="76" r="16" fill="transparent" />
+                <circle class="zone-dot" cx="160" cy="76" r="8" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+                <text x="206" y="72" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">Cervicales</text>
+              </g>
+
+              <g class="zone-hotspot" id="hs-lumbar" role="button" tabindex="0" aria-pressed="false" aria-label="Rachis lombaire L4-L5" onclick="selectAnatZone('lumbar')" onkeydown="handleZoneKey(event, 'lumbar')">
+                <circle cx="160" cy="166" r="16" fill="transparent" />
+                <circle class="zone-dot" cx="160" cy="166" r="8" fill="var(--data-2)" stroke="var(--background)" stroke-width="2" />
+                <text x="206" y="168" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">Lombaires</text>
+              </g>
+
+              <g class="zone-hotspot" id="hs-hand" role="button" tabindex="0" aria-pressed="false" aria-label="Main et rhizarthrose" onclick="selectAnatZone('hand')" onkeydown="handleZoneKey(event, 'hand')">
+                <circle cx="80" cy="196" r="16" fill="transparent" />
+                <circle class="zone-dot" cx="80" cy="196" r="8" fill="var(--data-2)" stroke="var(--background)" stroke-width="2" />
+                <text x="16" y="200" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">Main</text>
+              </g>
+
+              <g class="zone-hotspot" id="hs-hip" role="button" tabindex="0" aria-pressed="false" aria-label="Hanche et moyen fessier" onclick="selectAnatZone('hip')" onkeydown="handleZoneKey(event, 'hip')">
+                <circle cx="128" cy="212" r="16" fill="transparent" />
+                <circle class="zone-dot" cx="128" cy="212" r="8" fill="var(--warning)" stroke="var(--background)" stroke-width="2" />
+                <text x="34" y="226" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--warning-text)">Hanche / Tendon</text>
+              </g>
+
+              <g class="zone-hotspot" id="hs-knee" role="button" tabindex="0" aria-pressed="false" aria-label="Genou et gonarthrose" onclick="selectAnatZone('knee')" onkeydown="handleZoneKey(event, 'knee')">
+                <circle cx="180" cy="282" r="16" fill="transparent" />
+                <circle class="zone-dot" cx="180" cy="282" r="8" fill="var(--data-2)" stroke="var(--background)" stroke-width="2" />
+                <text x="202" y="286" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">Genou</text>
+              </g>
+
+              <g class="zone-hotspot" id="hs-derm" role="button" tabindex="0" aria-pressed="false" aria-label="Dermalgies et tissu cutané" onclick="selectAnatZone('derm')" onkeydown="handleZoneKey(event, 'derm')">
+                <circle cx="222" cy="126" r="16" fill="transparent" />
+                <circle class="zone-dot" cx="222" cy="126" r="8" fill="var(--data-4)" stroke="var(--background)" stroke-width="2" />
+                <text x="238" y="130" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">Tissu cutané</text>
+              </g>
+            </svg>
+
+            <div class="btn-row" style="justify-content: center;" id="anat-btn-row">
+              <button type="button" class="action-btn is-primary" data-zone-btn="cervical" aria-pressed="true" onclick="selectAnatZone('cervical')">Cervicales</button>
+              <button type="button" class="action-btn" data-zone-btn="lumbar" aria-pressed="false" onclick="selectAnatZone('lumbar')">Lombaires</button>
+              <button type="button" class="action-btn" data-zone-btn="knee" aria-pressed="false" onclick="selectAnatZone('knee')">Genou</button>
+              <button type="button" class="action-btn" data-zone-btn="hand" aria-pressed="false" onclick="selectAnatZone('hand')">Main / Orteil</button>
+              <button type="button" class="action-btn" data-zone-btn="hip" aria-pressed="false" onclick="selectAnatZone('hip')">Hanche (limite)</button>
+              <button type="button" class="action-btn" data-zone-btn="derm" aria-pressed="false" onclick="selectAnatZone('derm')">Dermalgies</button>
+            </div>
+          </div>
+
+          <div class="white-panel" id="anat-detail" aria-live="polite">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; justify-content: space-between;">
+              <span class="chip" data-status="ok" id="anat-chip">Indication validée en pratique</span>
+              <span class="figure-label" id="anat-tech">Technique main-seringue (27G)</span>
+            </div>
+            <h4 class="subhead" id="anat-title">Rachis cervical : cervicarthrose étagée &amp; hernie C5–C6</h4>
+            <p class="prose" id="anat-desc"></p>
+            <div class="status-card" id="anat-case-card" data-status="ok">
+              <span class="figure-label" id="anat-case-label">Observation clinique documentée</span>
+              <p class="figure-caption" id="anat-case-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtres par grande famille clinique -->
+      <div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; justify-content: space-between; margin-bottom: var(--space-md);">
+          <h3 class="subhead">Synthèse des indications documentées par discipline</h3>
+          <div class="btn-row" role="group" aria-label="Filtrer les indications cliniques">
+            <button type="button" class="action-btn is-primary" data-filter="all" aria-pressed="true" onclick="filterClinicalCards('all', this)">Toutes</button>
+            <button type="button" class="action-btn" data-filter="rachis" aria-pressed="false" onclick="filterClinicalCards('rachis', this)">Rachis</button>
+            <button type="button" class="action-btn" data-filter="rhumato" aria-pressed="false" onclick="filterClinicalCards('rhumato', this)">Arthrose &amp; Rhumatologie</button>
+            <button type="button" class="action-btn" data-filter="dermalgies" aria-pressed="false" onclick="filterClinicalCards('dermalgies', this)">Dermalgies &amp; Cutané</button>
+          </div>
+        </div>
+
+        <div class="clinical-grid" id="clinical-cards-grid">
+          <article class="clinical-card" data-cat="rachis" data-tone="ok">
+            <span class="chip">Rachis lombaire &amp; sciatique</span>
+            <h4 class="subhead">Hernies discales, lumbagos &amp; canal étroit</h4>
+            <p class="prose">
+              Hydratation du tissu péridiscal et des plans paravertébraux pour améliorer la plasticité rachidienne et la compliance ostéo-articulaire. Des séries de 4 à 10 séances hebdomadaires sont documentées sur tassements L4, lombosciatiques et lumbagos récidivants.
+            </p>
+          </article>
+
+          <article class="clinical-card" data-cat="rachis" data-tone="ok">
+            <span class="chip">Rachis cervical</span>
+            <h4 class="subhead">Cervicarthrose étagée &amp; névralgies</h4>
+            <p class="prose">
+              La technique main-seringue permet de traiter avec précision les cervicales mobiles sans recourir aux grands volumes. Les cas rapportés montrent une récupération de la rotation cervicale et une régression des douleurs et vertiges associés entre la 3e et la 8e séance.
+            </p>
+          </article>
+
+          <article class="clinical-card" data-cat="rhumato" data-tone="ok">
+            <span class="chip">Arthrose périphérique</span>
+            <h4 class="subhead">Gonarthrose, rhizarthrose &amp; petites articulations</h4>
+            <p class="prose">
+              Réduction des calcifications marginales (via chélation locale par EDTA) et relance microcirculatoire sur les genoux, pouces (rhizarthrose), poignets, chevilles, orteils et articulations interphalangiennes ou temporo-mandibulaires.
+            </p>
+          </article>
+
+          <article class="clinical-card" data-cat="rhumato" data-tone="warn">
+            <span class="chip" data-status="warn">Distinction anatomique</span>
+            <h4 class="subhead">Tendinite du moyen fessier vs Coxarthrose</h4>
+            <p class="prose">
+              Les tendinites péri-articulaires du moyen fessier répondent rapidement en quelques séances. En revanche, la <strong>coxarthrose</strong> constitue l’unique non-indication de la technique main-seringue en raison de la profondeur articulaire et de l’épaisseur musculaire fessière.
+            </p>
+          </article>
+
+          <article class="clinical-card" data-cat="dermalgies" data-tone="ok">
+            <span class="chip" data-status="info">Tissu cutané &amp; dermatomes</span>
+            <h4 class="subhead">Dermalgies réflexes &amp; algies cutanéo-articulaires</h4>
+            <p class="prose">
+              L’injection intradermique et sous-cutanée crée un micro-décollement du plan cutané riche en terminaisons nociceptives. Associant Quinton isotonique, procaïne/lidocaïne et magnésium, elle apaise les dermalgies réflexes, les rougeurs inflammatoires locales et les douleurs projetées.
+            </p>
+          </article>
+
+          <article class="clinical-card" data-cat="dermalgies" data-tone="ok">
+            <span class="chip" data-status="info">Héritage des dispensaires marins</span>
+            <h4 class="subhead">Eczéma &amp; dermatoses historiques (Jarricot, 1921)</h4>
+            <p class="prose">
+              Dans les dispensaires marins du début du XXe siècle, le plasma marin sous-cutané a été largement documenté dans les eczémas sévères du nourrisson et de l’enfant ainsi que dans la régénération tissulaire (dénutrition, intolérance lactée), illustrant le lien entre homéostasie hydrominérale et trophisme cutané.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 4 : PROTOCOLES THÉRAPEUTIQUES & SÉCURITÉ -->
+    <section id="protocoles" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="kicker">Chapitre 4 — Protocoles thérapeutiques &amp; sécurité</span>
+        <h2 class="section-title">Comparer les deux approches et paramétrer le protocole de soin</h2>
+        <p class="prose">
+          L’administration sous-cutanée des sérums marins a évolué d’une perfusion lente de grands volumes (250&nbsp;mL) vers une méthode manuelle ciblée à la seringue, mise au point par le Dr Bernard Guez pour étendre l’indication aux petites articulations et optimiser l’action pharmacologique locale.
+        </p>
+      </div>
+
+      <!-- Tableau comparatif -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Paramètre clinique</th>
+              <th>Mésoperfusion grands volumes</th>
+              <th>Technique « main-seringue » (SIHP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Soluté marin utilisé</strong></td>
+              <td>Quinton Isotonic pur (flacons 250 cc, 9 ‰) sans aucun additif</td>
+              <td>Sérum marin isotonique (ou NaCl 0,9 % AIHP) + adjuvants ciblés</td>
+            </tr>
+            <tr>
+              <td><strong>Adjuvants associés</strong></td>
+              <td>Aucun substrat ajouté</td>
+              <td>Anesthésique local (procaïne / xylocaïne 1 %), magnésium, Soluvit, EDTA (± Decan, pentoxifylline, kétoprofène)</td>
+            </tr>
+            <tr>
+              <td><strong>Zones anatomiques</strong></td>
+              <td>Zones étendues uniquement : lombaires, genoux, hanches</td>
+              <td>Toutes zones : cervicales, lombaires, genoux, mains, pieds, ATM — <em>sauf coxarthrose</em></td>
+            </tr>
+            <tr>
+              <td><strong>Matériel &amp; voie</strong></td>
+              <td>Dispositif de perfusion sous-cutanée lente</td>
+              <td class="num-col">Aiguilles fines 27G (0,5 × 5 mm), voie intradermique / sous-cutanée</td>
+            </tr>
+            <tr>
+              <td><strong>Usage actuel en France</strong></td>
+              <td><span class="chip" data-status="warn">Tombée en désuétude (coût &amp; statut AMM)</span></td>
+              <td><span class="chip">Technique de référence des médecins hydrotomistes</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Configurateur pédagogique de protocole -->
+      <div class="wash-band">
+        <div class="split-panel">
+          <div class="white-panel">
+            <h3 class="subhead">Explorateur de protocole thérapeutique</h3>
+            <p class="prose">
+              Sélectionnez une situation clinique pour afficher le schéma de prise en charge documenté, le rôle des constituants et les points de vigilance.
+            </p>
+
+            <div class="control-group">
+              <label class="control-label" for="protocol-select">Tableau clinique ciblé</label>
+              <select id="protocol-select" class="styled-select" onchange="updateProtocolExplorer(this.value)">
+                <option value="rachis">Hernie discale / Lombosciatique / Cervicarthrose</option>
+                <option value="arthrose">Arthrose périphérique (gonarthrose, rhizarthrose)</option>
+                <option value="dermalgie">Dermalgie réflexe / Tendinopathie superficielle</option>
+                <option value="pediatrie_hist">Rappel historique : entérite cholériforme du nourrisson (1921)</option>
+              </select>
+            </div>
+
+            <div class="status-card" data-status="ok">
+              <span class="figure-label">Profil de tolérance (voie sous-cutanée 27G)</span>
+              <p class="figure-caption" data-status="ok">
+                Aucune contre-indication liée à l’hémophilie, aux anticoagulants (AVK), aux antiagrégants plaquettaires ni au diabète instable.
+              </p>
+            </div>
+
+            <div class="status-card" data-status="alert">
+              <span class="figure-label">Vigilances &amp; contre-indications absolues</span>
+              <p class="figure-caption" data-status="alert">
+                Ne jamais chauffer l’eau de mer (toxicité par dénaturation protéique). Dépister les rarissimes allergies aux parabènes (Soluvit) ou aux anesthésiques locaux (procaïne / lidocaïne).
+              </p>
+            </div>
+          </div>
+
+          <div class="white-panel" id="protocol-output" aria-live="polite">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; justify-content: space-between;">
+              <span class="chip" data-status="info" id="proto-badge">Technique main-seringue</span>
+              <span class="figure-label" id="proto-cadence">1 séance / semaine · 5 à 10 séances</span>
+            </div>
+            <h4 class="subhead" id="proto-title">Protocole rachidien : hernie discale &amp; arthrose vertébrale</h4>
+            <p class="prose" id="proto-summary"></p>
+
+            <div style="display: grid; gap: var(--space-sm);">
+              <span class="figure-label">Séquence d’exécution &amp; composition</span>
+              <ul id="proto-steps" style="margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);"></ul>
+            </div>
+
+            <div class="status-card" id="proto-eval-card" data-status="ok">
+              <span class="figure-label">Repères d’évolution rapportés</span>
+              <p class="figure-caption" id="proto-eval"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 5 : CADRE RÉGLEMENTAIRE & SOURCES -->
+    <section id="cadre" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="kicker">Chapitre 5 — Statut d’un « produit frontière » &amp; sources</span>
+        <h2 class="section-title">De l’inscription au VIDAL (1937) au cadre déontologique actuel</h2>
+        <p class="prose">
+          L’histoire pharmaceutique du Plasma de Quinton illustre la problématique réglementaire d’un produit situé à la frontière entre médicament, complément alimentaire et dispositif médical.
+        </p>
+      </div>
+
+      <details class="method-drawer" open>
+        <summary>Évolution réglementaire, retrait d’AMM et exercice médical contemporain</summary>
+        <div class="drawer-body">
+          <p class="prose">
+            <strong>1937 – Années 1980 (Statut de spécialité pharmaceutique) :</strong> Fabriqué initialement par les <em>Produits Biologiques Carrion</em> puis enregistré à l’INPI en 1956–1957, le Plasma de Quinton figurait au dictionnaire VIDAL avec contrôle biologique quotidien. Dans les années 1980, les visas ne sont pas renouvelés et l’AMM est retirée pour des motifs industriels et réglementaires : les autorités privilégient la stérilisation thermique finale, incompatible avec la préservation biochimique de l’eau de mer, qui exige une microfiltration à froid sur filtre 0,22&nbsp;µm.
+          </p>
+          <p class="prose">
+            <strong>Depuis 1998 (Complément alimentaire buvable vs dispositif médical) :</strong> Repris en 1998 par les laboratoires Quinton International SL, le produit est commercialisé en Europe comme complément alimentaire buvable. La thèse du Dr en Pharmacie Clément Bec-Enjalric (2014) analyse l’ouverture vers le statut de <strong>dispositif médical injectable</strong> (à l’image du Conjonctyl en classe&nbsp;III), en s’appuyant sur l’action physico-chimique locale de réhydratation de la matrice extracellulaire en hydrotomie percutanée.
+          </p>
+          <p class="prose">
+            <strong>Exercice des médecins hydrotomistes :</strong> En l’absence d’AMM injectable actuelle, les médecins pratiquant l’hydrotomie percutanée s’appuient sur les articles <strong>R.4127-8</strong> (liberté de prescription) et <strong>R.4127-32</strong> (soins consciencieux, dévoués et fondés sur les données acquises de la science) du Code de Déontologie Médicale français, avec une couverture assurantielle constante et une absence de complication grave rapportée dans le mémoire de 2020.
+          </p>
+        </div>
+      </details>
+
+      <details class="method-drawer">
+        <summary>Références bibliographiques et sources primaires du dossier</summary>
+        <div class="drawer-body">
+          <ul style="margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); color: var(--on-surface-variant);">
+            <li>Clément Bec-Enjalric, <em>Quinton de 1900 à 2014, histoire d’un produit frontière</em>, Thèse pour le Diplôme d’État de Docteur en Pharmacie, Université Montpellier I, UFR des Sciences Pharmaceutiques et Biologiques, 2014 (incluant l’étude AIHP du Dr Bernard Guez, Annexe 15, et les travaux du Pr José Miguel Sempere Ortells).</li>
+            <li>Dr Vincent Reliquet, <em>Utilisation des sérums marins en hydrotomie percutanée — Mémoire en défense de la méthode</em>, janvier 2020 (observations cliniques et cadre déontologique).</li>
+            <li>René Quinton, <em>L’Eau de mer, milieu organique</em>, Éditions Masson, Paris, 1904.</li>
+            <li>Dr Jean Jarricot, <em>Le Dispensaire marin, un organisme nouveau de puériculture</em>, Éditions Masson &amp; Cie, Paris, 1921.</li>
+            <li>Claude Bernard, <em>Introduction à l’étude de la médecine expérimentale</em>, 1865.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <script>
+    // Données historiques (Chapitre 1) — chaînes en backticks pour sécurité syntaxique
+    const HISTORY_STEPS = [
+      {
+        badge: `Preuve de concept physiologique`,
+        date: `1897 — Collège de France`,
+        title: `L’expérience du chien saigné « Sodium »`,
+        body: `Pour tester son hypothèse d’identité entre le milieu intérieur et le milieu marin, René Quinton prélève une grande partie du sang d’un chien puis remplace le volume perdu par une quantité égale d’eau de mer ramenée à l’isotonie (2 parties d’eau de mer du grand large pour 5 parties d’eau de source filtrée) et stérilisée à froid.`,
+        outcomeLabel: `Résultat observé`,
+        outcomeStatus: `ok`,
+        outcomeText: `Survie rapide et reprise complète de l’activité physiologique : l’animal retrouve sa vitalité et survit durablement, démontrant que le plasma marin isotonique peut suppléer au plasma sanguin.`
+      },
+      {
+        badge: `Contrôle comparatif négatif`,
+        date: `1897–1904 — Expérience du Dr Tussaud`,
+        title: `Échec du sérum physiologique NaCl 0,9 %`,
+        body: `Le Dr Tussaud reproduit exactement la saignée expérimentale de Quinton, mais substitue au plasma marin une solution stérile et apyrogène de chlorure de sodium isotonique à 0,9 % (sérum physiologique classique).`,
+        outcomeLabel: `Résultat comparatif`,
+        outcomeStatus: `alert`,
+        outcomeText: `Échec biologique : l’animal sombre dans l’abattement, se traîne avec peine et décède. Quinton en conclut que le sérum salin pur « n’est qu’un pâle ersatz d’eau de mer », faute de totum oligo-minéral.`
+      },
+      {
+        badge: `Tolérance volumétrique extrême`,
+        date: `1904 — Travaux de Hallion & Quinton`,
+        title: `Injections à 104 % du poids corporel & injection brusque`,
+        body: `Le Dr Hallion injecte à trois chiens des volumes massifs d’eau de mer isotonique stérilisée à froid atteignant 66 %, 81 % puis 104 % du poids corporel (10,4 kg de solution pour un chien de 10 kg). En parallèle, Quinton réalise une « injection brusque » de 3,5 kg en 90 minutes sur un chien de 5 kg afin de saturer l’organisme avant élimination rénale.`,
+        outcomeLabel: `Résultat toxicologique`,
+        outcomeStatus: `ok`,
+        outcomeText: `Absence totale de toxicité aiguë : les animaux éliminent l’excédent hydrominéral sans œdème létal et retrouvent un comportement normal, confirmant l’innocuité de la solution stérilisée à froid.`
+      },
+      {
+        badge: `Application pédiatrique à grande échelle`,
+        date: `1907–1921 — Dispensaires marins (Dr J. Jarricot)`,
+        title: `Entérite cholériforme, dénutrition et eczémas`,
+        body: `À partir de 1907, René Quinton ouvre sous direction médicale des dispensaires marins dans les hôpitaux parisiens et en province. Le Dr Jean Jarricot codifie les posologies sous-cutanées (jusqu’à 200 g matin et soir pendant 10 jours dans l’entérite cholériforme, ou 30 à 100 g dans l’athrepsie et les dermatoses).`,
+        outcomeLabel: `Impact clinique documenté`,
+        outcomeStatus: `ok`,
+        outcomeText: `Réhydratation spectaculaire de nourrissons en état critique, guérison d’eczémas rebelles et d’intolérances lactées (tout en notant des limites de la méthode exclusive dans certaines formes de syphilis).`
+      },
+      {
+        badge: `Trajectoire réglementaire & clinique`,
+        date: `1937–2020 — VIDAL, retrait d’AMM & SIHP`,
+        title: `Du médicament Carrion à l’hydrotomie percutanée moderne`,
+        body: `Inscrit au VIDAL dès 1937 (Produits Biologiques Carrion), le Plasma de Quinton perd son AMM dans les années 1980 lorsque la stérilisation thermique devient la norme industrielle. Repris en 1998 par Quinton International SL sous statut de complément alimentaire buvable, le sérum marin isotonique reste utilisé en hydrotomie percutanée par des médecins (Drs Guez, Reliquet) pour la rhumatologie et le rachis.`,
+        outcomeLabel: `Bilan à 113 ans`,
+        outcomeStatus: `ok`,
+        outcomeText: `Plus d’un siècle d’usage pragmatique documenté depuis Robert-Simon (1907) sur l’arthrose segmentaire et les hernies discales, sous couvert de la liberté de prescription médicale.`
+      }
+    ];
+
+    function selectHistoryStep(idx) {
+      const step = HISTORY_STEPS[idx];
+      if (!step) return;
+
+      const btns = document.querySelectorAll('#timeline-controls .step-btn');
+      btns.forEach(function (b, i) {
+        b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+
+      const badge = document.getElementById('hist-badge');
+      const date = document.getElementById('hist-date');
+      const title = document.getElementById('hist-title');
+      const body = document.getElementById('hist-body');
+      const box = document.getElementById('hist-outcome-box');
+      const oLabel = document.getElementById('hist-outcome-label');
+      const oText = document.getElementById('hist-outcome-text');
+
+      if (badge) badge.textContent = step.badge;
+      if (date) date.textContent = step.date;
+      if (title) title.textContent = step.title;
+      if (body) body.textContent = step.body;
+      if (box) box.setAttribute('data-status', step.outcomeStatus);
+      if (oLabel) oLabel.textContent = step.outcomeLabel;
+      if (oText) {
+        oText.textContent = step.outcomeText;
+        oText.setAttribute('data-status', step.outcomeStatus);
+      }
+    }
+
+    // Simulateur d'isotonie (Chapitre 2A)
+    function updateIsotonicity(rawPct) {
+      const pct = Math.max(0, Math.min(100, parseFloat(rawPct) || 0));
+      const salinity = (pct / 100) * 33.0;
+      const osm = Math.round(salinity * 31.4);
+
+      const pctLabel = document.getElementById('dilution-pct-label');
+      if (pctLabel) {
+        const isQuinton = Math.abs(pct - 28.6) < 1.2;
+        pctLabel.textContent = pct.toFixed(1).replace('.', ',') + ` %` + (isQuinton ? ` (2/7 — Protocole Quinton)` : ``);
+      }
+
+      // Echelle SVG : x=30 (0 g/L) à x=470 (33 g/L), largeur totale = 440
+      const barWidth = Math.max(2, (salinity / 33.0) * 440);
+      const markerX = 30 + (salinity / 33.0) * 440;
+
+      const bar = document.getElementById('salinity-bar');
+      const marker = document.getElementById('salinity-marker');
+      const dot = document.getElementById('salinity-dot');
+      const readout = document.getElementById('osm-svg-readout');
+      const card = document.getElementById('iso-status-card');
+      const desc = document.getElementById('iso-status-desc');
+
+      let status = 'warn';
+      let barColor = 'var(--warning)';
+      let msg = '';
+
+      if (salinity < 7.5) {
+        status = 'alert';
+        barColor = 'var(--error)';
+        msg = `Solution hypotonique (${salinity.toFixed(1).replace('.', ',')} g/L) : risque de turgescence cellulaire et d’hémolyse osmotique en usage parentéral direct.`;
+      } else if (salinity <= 10.5) {
+        status = 'ok';
+        barColor = 'var(--tertiary)';
+        msg = `Isotonie plasmatique respectée (~9 g/L) : les globules rouges conservent leur volume physiologique. Compatible avec l’hydrotomie percutanée et les soins cellulaires.`;
+      } else {
+        status = 'warn';
+        barColor = 'var(--warning)';
+        msg = `Solution hypertonique (${salinity.toFixed(1).replace('.', ',')} g/L) : exerce un appel d’eau osmotique. Utilisée par voie orale ou en lavage chirurgical vétérinaire (effet hémostatique local), non isotonique pour l’injection standard.`;
+      }
+
+      if (bar) {
+        bar.setAttribute('width', barWidth.toFixed(1));
+        bar.setAttribute('fill', barColor);
+      }
+      if (marker) {
+        marker.setAttribute('x1', markerX.toFixed(1));
+        marker.setAttribute('x2', markerX.toFixed(1));
+      }
+      if (dot) {
+        dot.setAttribute('cx', markerX.toFixed(1));
+      }
+      if (readout) {
+        readout.textContent = `Salinité : ${salinity.toFixed(1).replace('.', ',')} g/L · Osmolarité ~ ${osm} mOsm/L`;
+      }
+      if (card) card.setAttribute('data-status', status);
+      if (desc) {
+        desc.setAttribute('data-status', status);
+        desc.textContent = msg;
+      }
+    }
+
+    function setDilutionPreset(val) {
+      const slider = document.getElementById('dilution-slider');
+      if (slider) slider.value = val;
+      updateIsotonicity(val);
+    }
+
+    // Graphique comparatif Plasma vs Quinton Isotonic vs NaCl 0,9 %
+    const ION_DATA = [
+      { label: `Sodium (Na⁺)`, plasma: 95, quinton: 92, nacl: 100 },
+      { label: `Chlorure (Cl⁻)`, plasma: 82, quinton: 98, nacl: 100 },
+      { label: `Magnésium (Mg²⁺)`, plasma: 65, quinton: 96, nacl: 0 },
+      { label: `Calcium (Ca²⁺)`, plasma: 78, quinton: 82, nacl: 0 },
+      { label: `Potassium (K⁺)`, plasma: 74, quinton: 78, nacl: 0 },
+      { label: `Oligoéléments (Totum)`, plasma: 85, quinton: 95, nacl: 0 }
+    ];
+
+    function setIonCompareMode(mode) {
+      const btnAll = document.getElementById('cmp-btn-all');
+      const btnNacl = document.getElementById('cmp-btn-nacl');
+      if (btnAll) {
+        btnAll.classList.toggle('is-primary', mode === 'all');
+        btnAll.setAttribute('aria-pressed', mode === 'all' ? 'true' : 'false');
+      }
+      if (btnNacl) {
+        btnNacl.classList.toggle('is-primary', mode === 'nacl');
+        btnNacl.setAttribute('aria-pressed', mode === 'nacl' ? 'true' : 'false');
+      }
+      renderIonChart(mode);
+    }
+
+    function renderIonChart(mode) {
+      const svg = document.getElementById('ion-compare-svg');
+      if (!svg) return;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      // Légende directe en haut du SVG
+      const legendItems = [
+        { name: `Plasma sanguin`, color: `var(--data-context)` },
+        { name: `Quinton Isotonic (9 ‰)`, color: `var(--data-1)` },
+        { name: `NaCl 0,9 %`, color: mode === 'nacl' ? `var(--error)` : `var(--data-3)` }
+      ];
+      legendItems.forEach(function (item, idx) {
+        const lx = 135 + idx * 122;
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', lx);
+        rect.setAttribute('y', 8);
+        rect.setAttribute('width', 12);
+        rect.setAttribute('height', 12);
+        rect.setAttribute('rx', 2);
+        rect.setAttribute('fill', item.color);
+        svg.appendChild(rect);
+
+        const txt = document.createElementNS(ns, 'text');
+        txt.setAttribute('x', lx + 17);
+        txt.setAttribute('y', 18);
+        txt.setAttribute('font-family', 'var(--font-label)');
+        txt.setAttribute('font-size', '11');
+        txt.setAttribute('font-weight', '600');
+        txt.setAttribute('fill', 'var(--on-surface)');
+        txt.textContent = item.name;
+        svg.appendChild(txt);
+      });
+
+      const startX = 148;
+      const maxW = 310;
+      const rowH = 38;
+
+      ION_DATA.forEach(function (row, i) {
+        const y0 = 36 + i * rowH;
+
+        const label = document.createElementNS(ns, 'text');
+        label.setAttribute('x', startX - 10);
+        label.setAttribute('y', y0 + 18);
+        label.setAttribute('text-anchor', 'end');
+        label.setAttribute('font-family', 'var(--font-label)');
+        label.setAttribute('font-size', '11.5');
+        label.setAttribute('font-weight', '600');
+        label.setAttribute('fill', 'var(--on-surface)');
+        label.textContent = row.label;
+        svg.appendChild(label);
+
+        const bars = [
+          { val: row.plasma, color: `var(--data-context)`, offset: 0 },
+          { val: row.quinton, color: `var(--data-1)`, offset: 9 },
+          { val: row.nacl, color: (mode === 'nacl' && row.nacl === 0) ? `var(--error)` : `var(--data-3)`, offset: 18 }
+        ];
+
+        bars.forEach(function (b) {
+          const w = (b.val / 100) * maxW;
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', startX);
+          rect.setAttribute('y', y0 + b.offset);
+          rect.setAttribute('width', Math.max(2, w));
+          rect.setAttribute('height', 7);
+          rect.setAttribute('rx', 2);
+          rect.setAttribute('fill', b.color);
+          svg.appendChild(rect);
+        });
+
+        if (row.nacl === 0) {
+          const zeroTag = document.createElementNS(ns, 'text');
+          zeroTag.setAttribute('x', startX + 8);
+          zeroTag.setAttribute('y', y0 + 25);
+          zeroTag.setAttribute('font-family', 'var(--font-label)');
+          zeroTag.setAttribute('font-size', '10');
+          zeroTag.setAttribute('font-weight', '700');
+          zeroTag.setAttribute('fill', mode === 'nacl' ? 'var(--error)' : 'var(--on-surface-variant)');
+          zeroTag.textContent = `Absent du NaCl 0,9 %`;
+          svg.appendChild(zeroTag);
+        }
+      });
+    }
+
+    // Explorateur des agents pharmacologiques (Chapitre 2B)
+    const AGENTS = {
+      quinton: {
+        chip: `Véhicule & réhydratation matricielle`,
+        route: `Sous-cutanée / intradermique`,
+        name: `Sérum marin Quinton Isotonic (9 ‰)`,
+        mech: `Constitue le corps hydrominéral du coussin d’hydrotomie. En réhydratant la matrice extracellulaire, il restaure la compliance des tissus péri-articulaires et rachidiens, normalise le pH et l’osmolarité au site lésionnel et apporte le totum d’oligoéléments biodisponibles nécessaires au métabolisme cellulaire.`,
+        note: `Microfiltré à froid à 0,22 µm selon la pharmacopée. Ne doit jamais être chauffé ni autoclavé sous peine de générer des radicaux hydroxyles toxiques.`
+      },
+      anesth: {
+        chip: `Analgésie locale & confort d’injection`,
+        route: `Action membranaire locale`,
+        name: `Procaïne ou Xylocaïne 1 % (Lidocaïne)`,
+        mech: `Utilisée comme anesthésique local de surface et analgésique (la xylocaïne 1 % figure explicitement dans le protocole AIHP du Dr Guez ; la procaïne est également employée dans la tradition mésothérapeutique). Elle atténue la sensation de brûlure liée au décollement tissulaire du coussin liquide et module localement la transmission nociceptive.`,
+        note: `Bien que les réactions allergiques à la xylocaïne ou à la procaïne soient rarissimes en pratique sous-cutanée, l’interrogatoire préalable doit vérifier l’absence d’hypersensibilité connue aux anesthésiques locaux.`
+      },
+      mg: {
+        chip: `Recharge énergétique & enzymatique`,
+        route: `Adjuvant injectable (Maginjectable)`,
+        name: `Magnésium injectable`,
+        mech: `Intervient dans la recharge énergétique membranaire et comme cofacteur de nombreuses réactions enzymatiques cellulaires. Il favorise la détente des contractures musculaires réflexes qui accompagnent les souffrances rachidiennes et articulaires.`,
+        note: `Associé dans la seringue au sérum isotonique pour agir directement dans la zone périlésionnelle.`
+      },
+      soluvit: {
+        chip: `Coenzymes & régénération cellulaire`,
+        route: `Complexe vitaminique injectable`,
+        name: `Polyvitamines B, C et Acide folique (Soluvit)`,
+        mech: `Fournit les cofacteurs hydrosolubles indispensables au cycle de Krebs, à la respiration cellulaire mitochondriale et aux réactions d’oxydoréduction essentielles, soutenant le trophisme neurotrope et cartilagineux des tissus soumis au stress mécanique.`,
+        note: `Point de vigilance allergologique : le Soluvit contient des parabènes comme conservateurs, principale cause (bien que très rare) de réaction locale ou allergique en hydrotomie.`
+      },
+      edta: {
+        chip: `Chélation calcique locorégionale`,
+        route: `Cible arthrosique & ostéophytaire`,
+        name: `EDTA (Acide éthylène-diamine-tétra-acétique)`,
+        mech: `Agent chélateur des ions calcium et des métaux lourds. Introduit localement à faible dose par le Dr Bernard Guez dans la technique main-seringue, il vise l’ostéocondensation marginale exubérante et l’ostéophytose arthrosique pour réduire les conflits mécaniques et les contacts osseux directs.`,
+        note: `L’EDTA figure sur la liste des médicaments essentiels de l’OMS (2017) et reste disponible en Europe (France dans certaines compositions, Pays-Bas, Allemagne) malgré des restrictions de forme princeps.`
+      },
+      adjuvants: {
+        chip: `Microcirculation & inflammation`,
+        route: `Protocole AIHP ciblé`,
+        name: `Decan, Pentoxifylline et Kétoprofène`,
+        mech: `Selon l’étude AIHP (Annexe 15 de la thèse de C. Bec-Enjalric), certains protocoles intègrent : le Decan (oligothérapie parentérale Mn, Zn, Cu, Fe, Co, I, Se), la pentoxifylline (vasodilatateur anti-ischémique, anti-TNFα améliorant la déformabilité des hématies) et le kétoprofène (AINS en synergie microcirculatoire).`,
+        note: `Ces adjonctions relèvent exclusivement de la prescription médicale adaptée au tableau inflammatoire ou ischémique du patient.`
+      }
+    };
+
+    function selectAgent(key) {
+      const a = AGENTS[key];
+      if (!a) return;
+
+      document.querySelectorAll('[data-agent]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-agent') === key ? 'true' : 'false');
+      });
+
+      const chip = document.getElementById('agent-role-chip');
+      const route = document.getElementById('agent-route');
+      const name = document.getElementById('agent-name');
+      const mech = document.getElementById('agent-mech');
+      const note = document.getElementById('agent-note');
+
+      if (chip) chip.textContent = a.chip;
+      if (route) route.textContent = a.route;
+      if (name) name.textContent = a.name;
+      if (mech) mech.textContent = a.mech;
+      if (note) note.textContent = a.note;
+    }
+
+    // Carte anatomique interactive (Chapitre 3)
+    const ANAT_ZONES = {
+      cervical: {
+        status: `ok`,
+        chip: `Indication fréquente`,
+        tech: `Technique main-seringue (27G)`,
+        title: `Rachis cervical : cervicarthrose étagée & hernie C5–C6`,
+        desc: `Les petites articulations cervicales mobiles ne se prêtent pas aux perfusions de 250 mL. Les injections locales à la seringue réhydratent les plans ligamentaires et capsulaires tout en chélatant les surcharges calciques péri-articulaires.`,
+        caseLabel: `Cas documentés (Mémoire Reliquet, 2020)`,
+        caseText: `Patiente avec hernie cervicale C5–C6 promise à la chirurgie après 4 infiltrations inefficaces : mobilité retrouvée dès la 3e séance et disparition complète de la douleur à la 8e séance. Autre cas : régression progressive des douleurs et vertiges sur cervicarthrose étagée.`
+      },
+      lumbar: {
+        status: `ok`,
+        chip: `Indication historique & actuelle`,
+        tech: `Main-seringue ou mésoperfusion`,
+        title: `Rachis lombaire : hernies discales, tassements L4 & lumbagos`,
+        desc: `En restaurant la teneur hydrique de la matrice extracellulaire paravertébrale, le coussin d’hydrotomie vise à améliorer la plasticité rachidienne et à décomprimer les structures irritées (canal lombaire étroit, sciatique).`,
+        caseLabel: `Observations cliniques`,
+        caseText: `Disparition durable de lumbagos récidivants (jusqu’à 5 épisodes/an) après 10 séances ; atténuation notable des douleurs rachidiennes et crurales sur tassement sévère L4 ; évitement d’une chirurgie lombaire après 4 séances chez un patient de 140 kg.`
+      },
+      knee: {
+        status: `ok`,
+        chip: `Arthrose portante`,
+        tech: `Technique main-seringue / grands volumes`,
+        title: `Genou : gonarthrose évoluée`,
+        desc: `Action combinée d’hydratation matricielle, de recharge magnésienne et de chélation locale (EDTA) sur les remaniements arthrosiques du genou, y compris lorsque la viscosupplémentation n’apporte plus de soulagement.`,
+        caseLabel: `Résultats rapportés`,
+        caseText: `Amélioration fonctionnelle marquée de la marche et espacement progressif des séances chez des patients souffrant de gonarthrose chronique (y compris en fort surpoids à 160 kg) et chez des sujets âgés réfractaires aux infiltrations corticoïdes.`
+      },
+      hand: {
+        status: `ok`,
+        chip: `Petites articulations`,
+        tech: `Aiguille très fine 27G (0,5 × 5 mm)`,
+        title: `Main, rhizarthrose & articulation métatarsophalangienne`,
+        desc: `La précision de la technique main-seringue permet d’aborder les très petites articulations (base du pouce, interphalangiennes, orteils, articulation temporo-mandibulaire) inaccessibles aux perfusions classiques.`,
+        caseLabel: `Observations cliniques`,
+        caseText: `Rhizarthrose invalidante : disparition des douleurs dans les gestes quotidiens et récupération de la force manuelle en 5 séances. Arthrite/douleur nocturne d’orteil : disparition de la rougeur en 3–4 jours et oubli complet de la douleur après 3 injections.`
+      },
+      hip: {
+        status: `warn`,
+        chip: `Vigilance anatomique`,
+        tech: `Distinction clinique impérative`,
+        title: `Hanche : non-indication de la coxarthrose vs tendinite du moyen fessier`,
+        desc: `La coxarthrose profonde constitue la seule non-indication formelle de la technique main-seringue : les volumes délivrés à la seringue et l’abondante couverture musculaire fessière ne permettent pas une diffusion satisfaisante jusqu’à la capsule coxo-fémorale.`,
+        caseLabel: `À ne pas confondre`,
+        caseText: `En revanche, les douleurs latérales de hanche liées à une tendinopathie du moyen fessier sont très accessibles en sous-cutané et répondent habituellement en très peu de séances.`
+      },
+      derm: {
+        status: `ok`,
+        chip: `Tissu cutané & dermalgies`,
+        tech: `Intradermique / sous-cutanée superficielle`,
+        title: `Dermalgies réflexes, douleurs neuro-cutanées & trophisme`,
+        desc: `Le décollement sous-cutané direct du coussin d’hydrotomie baigne les terminaisons nerveuses superficielles dans un milieu isotonique enrichi en procaïne/lidocaïne et magnésium, levant les réflexes algo-vasomoteurs et les dermalgies projetées.`,
+        caseLabel: `Continuité historique`,
+        caseText: `Dès 1921, le Dr Jarricot documentait par photographies avant/après la cicatrisation d’eczémas suintants et sévères de l’enfant sous plasma marin sous-cutané, confirmant l’affinité du milieu marin isotonique pour la régénération cutanée.`
+      }
+    };
+
+    function selectAnatZone(zone) {
+      const z = ANAT_ZONES[zone];
+      if (!z) return;
+
+      document.querySelectorAll('.zone-hotspot').forEach(function (el) {
+        const active = el.id === 'hs-' + zone;
+        el.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const dot = el.querySelector('circle.zone-dot');
+        if (dot) dot.setAttribute('r', active ? '10' : '7.5');
+      });
+
+      document.querySelectorAll('[data-zone-btn]').forEach(function (btn) {
+        const active = btn.getAttribute('data-zone-btn') === zone;
+        btn.classList.toggle('is-primary', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const chip = document.getElementById('anat-chip');
+      const tech = document.getElementById('anat-tech');
+      const title = document.getElementById('anat-title');
+      const desc = document.getElementById('anat-desc');
+      const card = document.getElementById('anat-case-card');
+      const cLabel = document.getElementById('anat-case-label');
+      const cText = document.getElementById('anat-case-text');
+
+      if (chip) {
+        chip.textContent = z.chip;
+        chip.setAttribute('data-status', z.status);
+      }
+      if (tech) tech.textContent = z.tech;
+      if (title) title.textContent = z.title;
+      if (desc) desc.textContent = z.desc;
+      if (card) card.setAttribute('data-status', z.status);
+      if (cLabel) cLabel.textContent = z.caseLabel;
+      if (cText) cText.textContent = z.caseText;
+    }
+
+    function handleZoneKey(event, zone) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectAnatZone(zone);
+      }
+    }
+
+    function filterClinicalCards(cat, btn) {
+      document.querySelectorAll('[data-filter]').forEach(function (b) {
+        const isTarget = b === btn;
+        b.classList.toggle('is-primary', isTarget);
+        b.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('#clinical-cards-grid .clinical-card').forEach(function (card) {
+        const c = card.getAttribute('data-cat');
+        card.style.display = (cat === 'all' || c === cat) ? 'grid' : 'none';
+      });
+    }
+
+    // Explorateur de protocole (Chapitre 4)
+    const PROTOCOLS = {
+      rachis: {
+        badge: `Technique main-seringue (SIHP)`,
+        cadence: `1 séance / semaine · Série de 5 à 10 séances`,
+        title: `Protocole rachidien : hernie discale & arthrose vertébrale`,
+        summary: `Vise à hydrater la matrice extracellulaire paravertébrale, détendre la contracture musculaire réflexe et limiter l’ostéophytose marginale autour des étages cervicaux ou lombaires douloureux.`,
+        steps: [
+          `Repérage clinique et radiologique (radio/IRM) des étages lésionnels (ex. C5–C6 ou L4–L5).`,
+          `Préparation du mélange associant Quinton Isotonic 9 ‰, anesthésique local (procaïne ou xylocaïne 1 %), magnésium injectable, Soluvit et EDTA.`,
+          `Multi-injections sous-cutanées / intradermiques à l’aiguille 27G (0,5 × 5 mm) créant un coussin d’hydrotomie locorégional tout au long du segment atteint.`
+        ],
+        eval: `Réévaluation clinique dès la 3e–4e séance ; consolidation typique observée entre la 5e et la 10e séance dans les cas documentés par le Dr Reliquet.`
+      },
+      arthrose: {
+        badge: `Technique main-seringue ciblée`,
+        cadence: `1 séance / semaine · Espacement progressif`,
+        title: `Arthrose périphérique : gonarthrose, rhizarthrose & petites articulations`,
+        summary: `Adapté aux articulations portantes superficielles (genou, cheville) comme aux très petites articulations (pouce, orteils), à l’exception de la hanche profonde (coxarthrose).`,
+        steps: [
+          `Désinfection cutanée rigoureuse en regard des interlignes et points douloureux péri-articulaires.`,
+          `Injection en nappe sous-cutanée avec sérum marin isotonique, anesthésique local, magnésium et EDTA chélateur calcique (éventuellement complété selon protocole AIHP).`,
+          `Information préalable du patient sur la sensibilité transitoire du décollement tissulaire sur les zones à peau fine (doigts, orteils).`
+        ],
+        eval: `Soulagement progressif rapporté en 3 à 5 séances sur les petites articulations (rhizarthrose, hallux) et en 6 à 10 séances sur les gonarthroses anciennes.`
+      },
+      dermalgie: {
+        badge: `Voie intradermique / sous-cutanée`,
+        cadence: `3 à 5 séances selon réponse tissulaire`,
+        title: `Dermalgies réflexes & tendinopathies superficielles (ex. moyen fessier)`,
+        summary: `Cible les récepteurs nociceptifs cutanés et les insertions tendineuses superficielles en rétablissant l’équilibre ionique et l’oxygénation microcirculatoire locale.`,
+        steps: [
+          `Cartographie palpatoire du placard cellulalgique ou du cordon tendineux douloureux.`,
+          `Formation de papules intradermiques et sous-cutanées superficielles au sérum marin isotonique (9 ‰), procaïne/xylocaïne 1 % et magnésium.`,
+          `Diffusion douce sans massage traumatisant, laissant le coussin hydrominéral résorber physiologiquement.`
+        ],
+        eval: `Réponse généralement rapide (dès les 1 à 3 premières séances) sur les tendinites du moyen fessier et les placards douloureux superficiels.`
+      },
+      pediatrie_hist: {
+        badge: `Archive historique (Dispensaires marins, 1921)`,
+        cadence: `Protocole intensif codifié par le Dr J. Jarricot`,
+        title: `Rappel historique : entérite cholériforme du nourrisson`,
+        summary: `Protocole strictement historique utilisé avant l’ère de la réanimation moderne et des solutés hospitaliers, illustrant la puissance de réhydratation du plasma marin isotonique pur.`,
+        steps: [
+          `Plasma de Quinton pur (eau de mer océanique diluée à 9 ‰ et microfiltrée à froid à 0,22 µm, sans aucun adjuvant chimique).`,
+          `Deux injections sous-cutanées par jour (matin et soir) de 200 g chacune pendant 10 jours consécutifs.`,
+          `Relais par une injection de 200 g toutes les 24 heures pendant 8 jours supplémentaires dès amélioration clinique nette.`
+        ],
+        eval: `Documenté dans « Le Dispensaire marin » (1921) avec normalisation rapide du poids et de l’état hydrique chez des nourrissons jugés perdus.`
+      }
+    };
+
+    function updateProtocolExplorer(key) {
+      const p = PROTOCOLS[key];
+      if (!p) return;
+
+      const badge = document.getElementById('proto-badge');
+      const cadence = document.getElementById('proto-cadence');
+      const title = document.getElementById('proto-title');
+      const summary = document.getElementById('proto-summary');
+      const steps = document.getElementById('proto-steps');
+      const evalEl = document.getElementById('proto-eval');
+
+      if (badge) badge.textContent = p.badge;
+      if (cadence) cadence.textContent = p.cadence;
+      if (title) title.textContent = p.title;
+      if (summary) summary.textContent = p.summary;
+      if (evalEl) evalEl.textContent = p.eval;
+
+      if (steps) {
+        while (steps.firstChild) steps.removeChild(steps.firstChild);
+        p.steps.forEach(function (st) {
+          const li = document.createElement('li');
+          li.textContent = st;
+          steps.appendChild(li);
+        });
+      }
+    }
+
+    // Initialisation & reveals au défilement
+    document.addEventListener('DOMContentLoaded', function () {
+      selectHistoryStep(0);
+      updateIsotonicity(28.6);
+      renderIonChart('all');
+      selectAgent('quinton');
+      selectAnatZone('cervical');
+      updateProtocolExplorer('rachis');
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal').forEach(function (sec) {
+          obs.observe(sec);
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (sec) {
+          sec.classList.add('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
